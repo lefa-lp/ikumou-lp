@@ -5,16 +5,31 @@
 {%- else -%}<div class="ph {{ cls }}"><span>画像をここに<small>static/images/{{ name }}.png</small></span></div>{%- endif -%}
 {%- endmacro %}
 {% macro icon(name) -%}{%- set u = find_image(name) -%}{%- if u -%}<img class="ic" src="{{ u }}" alt="">{%- endif -%}{%- endmacro %}
+{#- ビフォーアフター1組 -#}
+{% macro ba(no, who, term, cls='') -%}
+<figure class="ba {{ cls }} rv" data-fx="up"><div class="ba-card">
+  <div class="ba-imgs">
+    <div><span class="ba-tag">Before</span>{{ pic('ba-' ~ no ~ 'b', who ~ ' 施術前の頭皮') }}</div>
+    <div><span class="ba-tag after">After</span>{{ pic('ba-' ~ no ~ 'a', who ~ ' 施術' ~ term ~ '後の頭皮') }}</div>
+  </div>
+  <figcaption>{{ who }}<b>{{ term }}</b></figcaption>
+</div></figure>
+{%- endmacro %}
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>大井町駅【薄毛に特化】鍼灸院｜育毛鍼灸ならTHE 鍼灸</title>
-<meta name="description" content="東京都品川区東大井・大井町駅徒歩5分。薬を使わない育毛鍼灸。カウンセリング・血流スコープ・頭皮診断・鍼灸施術がついた初回4,980円（税込）。">
+<meta name="description" content="東京都品川区東大井・大井町駅徒歩5分。薬を使わない育毛鍼灸。カウンセリング・マイクロスコープ頭皮診断・鍼灸施術がついた初回4,980円（税込）。">
 <meta property="og:title" content="大井町駅【薄毛に特化】鍼灸院｜THE 鍼灸">
 <meta property="og:description" content="薬を使わない育毛鍼灸。初回4,980円（税込）。">
-{% if find_image('ogp') %}<meta property="og:image" content="{{ find_image('ogp') }}">{% endif %}
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lefa-lp.github.io/ikumou-lp/">
+<meta property="og:image" content="https://lefa-lp.github.io/ikumou-lp/static/images/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@500;700;900&display=swap" rel="stylesheet">
@@ -31,17 +46,20 @@
   <p class="fv-ribbon">大井町駅【薄毛に特化】鍼灸院</p>
 
   <div class="fv-hero rv" data-fx="zoom">
-    {{ pic('hero-model', 'THE 鍼灸 育毛鍼灸の施術風景', 'hero', fb='hero', lazy=False) }}
+    <video class="hero" src="static/videos/hero.mp4" poster="{{ find_image('hero-poster') }}" autoplay muted loop playsinline preload="auto" aria-label="THE 鍼灸 育毛鍼灸の施術風景"></video>
     <div class="badges">
-      <div class="badge"><small>施術実績</small><b><span data-count="2000">2,000</span><i>件超</i></b></div>
-      <div class="badge"><small>Google口コミ</small><b class="sm">高評価</b></div>
+      {{ pic('badge-google', 'Google口コミ 高評価', 'badge-img', lazy=False) }}
     </div>
   </div>
 
   <div class="fv-body">
     <p class="fv-eyebrow rv" data-fx="up">＼ 薬を使わない ／</p>
     <h1 class="fv-title rv" data-fx="up"><span>髪が育ちやすい環境へ</span><b>育毛鍼灸</b></h1>
-    <p class="fv-lead rv" data-fx="up">頭皮だけでなく、からだの内側まで。<br>ひとりで抱えがちな髪の悩みに寄り添います。</p>
+    <p class="fv-lead rv" data-fx="up">鍼灸とヒト幹細胞培養液の頭皮ケアで、<br>頭皮だけでなく、からだの内側まで。<br>ひとりで抱えがちな髪の悩みに寄り添います。</p>
+
+    <p class="ba-head rv" data-fx="up">施術経過の一例</p>
+    {{ ba(2, '50代女性', '4ヶ月', 'small') }}
+    <p class="note rv" data-fx="up">※個人の結果であり、効果を保証するものではありません。経過には個人差があります。</p>
 
     <ul class="circles">
       <li class="rv" data-fx="pop">{{ icon('icon-fall') }}<span>抜け毛が<br>増えてきた</span></li>
@@ -53,7 +71,7 @@
     <div class="offer rv" data-fx="up">
       <span class="offer-tag">このページ限定　初回体験</span>
       <h3>はじめての方のお試しコース</h3>
-      <div class="offer-list"><span>カウンセリング</span><span>血流スコープ・頭皮診断</span><span>鍼灸施術</span></div>
+      <div class="offer-list"><span>カウンセリング</span><span>マイクロスコープ頭皮診断</span><span>鍼灸施術</span></div>
       <p class="price"><small>初回</small><b><span data-count="4980">4,980</span></b><i>円</i><small>（税込）</small></p>
     </div>
     <a class="cta js-line rv" data-fx="up" href="#">LINEで予約する<i>›</i></a>
@@ -90,11 +108,18 @@
 <!-- ================= 3. 解決＋症例 ================= -->
 <section class="sec s-answer">
   <p class="eyebrow rv" data-fx="up">THE 鍼灸の育毛鍼灸</p>
-  <h2 class="h big rv" data-fx="up"><span class="sm">＼ 薬を使わず、鍼で ／</span>髪が育つ<em class="g">土台づくり</em>を<br><mark>サポート</mark></h2>
+  <h2 class="h big rv" data-fx="up"><span class="sm">＼ 薬を使わず、鍼 × 幹細胞培養液で ／</span>髪が育つ<em class="g">土台づくり</em>を<br><mark>サポート</mark></h2>
 
-  <div class="case rv" data-fx="zoom">{{ pic('case01', '40代男性 育毛施術6ヶ月の経過（施術開始前・3ヶ月後・6ヶ月後）') }}</div>
-  <div class="case rv" data-fx="zoom">{{ pic('case02', '育毛施術の症例一覧（Before・After）') }}</div>
-  <p class="note rv" data-fx="up">※個人の感想・結果であり、効果を保証するものではありません。<br>経過には個人差があります。</p>
+  <div class="prog rv" data-fx="zoom">
+    <p class="prog-ttl">40代男性｜<b>6ヶ月</b>の経過</p>
+    <div class="prog-imgs">
+      <figure>{{ pic('ba-m1', '40代男性 施術開始前') }}<figcaption>開始前</figcaption></figure>
+      <figure>{{ pic('ba-m2', '40代男性 施術3ヶ月後') }}<figcaption>3ヶ月後</figcaption></figure>
+      <figure>{{ pic('ba-m3', '40代男性 施術6ヶ月後') }}<figcaption>6ヶ月後</figcaption></figure>
+    </div>
+  </div>
+  {{ ba(6, '40代女性', '7ヶ月', '') }}
+  <p class="note rv" data-fx="up">※個人の結果であり、効果を保証するものではありません。経過には個人差があります。</p>
   <a class="cta js-line rv" data-fx="up" href="#">まずはLINEで相談する<i>›</i></a>
 </section>
 
@@ -107,12 +132,14 @@
   <div class="frame rv" data-fx="up">{{ pic('cycle', 'AGAと正常なヘアサイクルの比較図') }}</div>
   <p class="note rv" data-fx="up">※イメージ図です</p>
   <p class="body c rv" data-fx="up">だからこそ、<mark>体質 × 血流 × 毛根環境</mark>を<br>整えることが大切だと私たちは考えています。</p>
+  {{ ba(1, '40代男性', '3ヶ月', '') }}
+  <p class="note rv" data-fx="up">※個人の結果であり、効果を保証するものではありません。経過には個人差があります。</p>
 </section>
 
 <!-- ================= 5. アプローチ ================= -->
 <section class="sec s-approach">
   <p class="eyebrow rv" data-fx="up">APPROACH</p>
-  <h2 class="h rv" data-fx="up"><span class="sm">＼ 3つのアプローチ ／</span><em class="g">頭皮・からだ・自律神経</em>から<br>髪が育つ環境を整える</h2>
+  <h2 class="h rv" data-fx="up"><span class="sm">＼ 4つのアプローチ ／</span><em class="g">頭皮・からだ・自律神経</em>から<br>髪が育つ環境を整える</h2>
 
   <div class="mech rv" data-fx="zoom">
     {% if find_image('mech-scalp') %}{{ pic('mech-scalp', '頭皮の断面と鍼のイメージ') }}{% else %}
@@ -123,8 +150,8 @@
       <line x1="172" y1="10" x2="172" y2="150" stroke="#9AA3A8" stroke-width="3" stroke-linecap="round"/><rect x="164" y="2" width="16" height="14" rx="4" fill="#C9A55C"/>
       <path d="M92 214 C130 196 190 196 240 214" stroke="#EC7A62" stroke-width="5" fill="none" stroke-linecap="round" marker-end="url(#a)"/>
       <defs><marker id="a" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#EC7A62"/></marker></defs>
-      <text x="168" y="236" text-anchor="middle" font-size="13" font-weight="700" fill="#B24F3A">血流を促す</text>
-      <text x="8" y="107" font-size="11" fill="#6B4F2C">表皮</text><text x="8" y="150" font-size="11" fill="#6B4F2C">真皮</text><text x="8" y="204" font-size="11" fill="#6B4F2C">皮下組織</text>
+      <text x="168" y="236" text-anchor="middle" font-size="15" font-weight="700" fill="#B24F3A">血流を促す</text>
+      <text x="8" y="107" font-size="13" fill="#6B4F2C">表皮</text><text x="8" y="150" font-size="13" fill="#6B4F2C">真皮</text><text x="8" y="204" font-size="13" fill="#6B4F2C">皮下組織</text>
     </svg>{% endif %}
     <p class="note">※イメージ図です</p>
   </div>
@@ -133,11 +160,15 @@
     <div class="pt-img">{{ pic('needle-scalp', '頭皮への鍼施術') }}</div>
     <div><h3>頭皮に、鍼で直接アプローチ</h3><p>頭部に鍼を施し、凝り固まった筋肉をゆるめて血流の改善を目指します。毛根に栄養が届きやすい環境づくりを後押しします。</p></div>
   </article>
-  <article class="pt rev rv" data-fx="up"><span class="no">POINT 2</span>
+  <article class="pt rev rv feature" data-fx="up"><span class="no">POINT 2</span>
+    <div class="pt-img">{{ pic('stemcell', '頭皮ケアの施術風景') }}</div>
+    <div><p class="catch">＼ 当院の注目ケア ／</p><h3>ヒト幹細胞培養液を<br>頭皮へ</h3><p>さらに、<mark>ヒト幹細胞培養液配合の美容液を頭皮へ</mark>たっぷりなじませます。「もうダメかも」と感じている方にも、あきらめる前に試してほしい、うるおいの頭皮ケアです。</p></div>
+  </article>
+  <article class="pt rv" data-fx="up"><span class="no">POINT 3</span>
     <div class="pt-img">{{ pic('needle-body', '全身の鍼施術') }}</div>
     <div><h3>全身を整え、土台からケア</h3><p>首・肩まわりなど全身のこわばりにもアプローチ。頭皮環境を支える「からだの巡り」を整えます。</p></div>
   </article>
-  <article class="pt rv" data-fx="up"><span class="no">POINT 3</span>
+  <article class="pt rev rv" data-fx="up"><span class="no">POINT 4</span>
     <div class="pt-img">{{ pic('counsel', 'カウンセリングの様子') }}</div>
     <div><h3>自律神経にも配慮</h3><p>ストレスや生活習慣による不調にも目を向け、「髪が育つ土台」づくりをサポート。日常でできるセルフケアもお伝えします。</p></div>
   </article>
@@ -172,6 +203,13 @@
   <p class="note rv" data-fx="up">※東洋医学に基づくタイプ分けの一例です</p>
   <div class="frame rv" data-fx="zoom">{{ pic('result-cycle', 'ヘアサイクルが整うイメージ') }}</div>
   <p class="note rv" data-fx="up">※イメージ図です。効果には個人差があります</p>
+  <p class="ba-head rv" data-fx="up">ほかの施術経過</p>
+  <div class="ba-scatter">
+    {{ ba(5, '50代男性', '4ヶ月', 'mini') }}
+    {{ ba(3, '40代男性', '6ヶ月', 'mini down') }}
+    {{ ba(4, '50代女性', '3ヶ月', 'mini center') }}
+  </div>
+  <p class="note rv" data-fx="up">※個人の結果であり、効果を保証するものではありません。経過には個人差があります。</p>
 </section>
 
 <!-- ================= 8. 価格 ================= -->
@@ -187,9 +225,9 @@
   <div class="offer big rv" data-fx="zoom">
     <span class="offer-tag">このページ限定</span>
     <h3>初回体験</h3>
-    <div class="offer-list"><span>カウンセリング</span><span>血流スコープ・頭皮診断</span><span>鍼灸施術</span></div>
+    <div class="offer-list"><span>カウンセリング</span><span>マイクロスコープ頭皮診断</span><span>鍼灸施術</span></div>
     <p class="price"><small>初回</small><b>4,980</b><i>円</i><small>（税込）</small></p>
-    <p class="price-note">お支払い：現金・クレジットカード（※実際の対応に合わせて修正）</p>
+    <p class="price-note">お支払い：現金・クレジットカード</p>
   </div>
   <a class="cta js-line rv" data-fx="up" href="#">LINEで予約する<i>›</i></a>
 </section>
@@ -201,30 +239,19 @@
   <ol class="flow">
     <li class="step rv" data-fx="up"><div class="hd"><span class="no">STEP<b>1</b></span><h3>来院〜受付</h3></div><p>大井町駅から徒歩5分。完全プライベートな空間でお待ちしています。</p>{{ pic('flow1', '') }}</li>
     <li class="step rv" data-fx="up"><div class="hd"><span class="no">STEP<b>2</b></span><h3>カウンセリング</h3></div><p>理想のお姿、悩みや想い、不安なことをお聞かせください。一人ひとりに合ったプランを作成します。</p>{{ pic('flow2', '') }}</li>
-    <li class="step rv" data-fx="up"><div class="hd"><span class="no">STEP<b>3</b></span><h3>血流検査</h3></div><p>専用機器を使って、血流の流れや頭皮コンディションを確認します。</p>{{ pic('flow3', '') }}</li>
+    <li class="step rv" data-fx="up"><div class="hd"><span class="no">STEP<b>3</b></span><h3>こわばりチェック</h3></div><p>鍼灸師が手で触れて、首・肩・頭皮の硬さや緊張の状態を確認します。気になる部分を共有しながら、施術の方針を決めます。</p>{{ pic('flow3', '首・肩・頭皮のこわばりを手で確認') }}</li>
     <li class="step rv" data-fx="up"><div class="hd"><span class="no">STEP<b>4</b></span><h3>頭皮検査</h3></div><p>マイクロスコープで、毛穴の状態・皮脂詰まり・ヘアサイクルなどをチェック。どんなケアが必要かを目で見てご説明します。</p>{{ pic('flow4', 'マイクロスコープでの頭皮検査') }}</li>
-    <li class="step rv" data-fx="up"><div class="hd"><span class="no">STEP<b>5</b></span><h3>鍼灸施術</h3></div><p>鍼で血行促進と緊張の緩和を行い、頭皮ケアで頭皮環境を整えます。</p>{{ pic('flow5', '') }}</li>
+    <li class="step rv" data-fx="up"><div class="hd"><span class="no">STEP<b>5</b></span><h3>鍼灸施術</h3></div><p>鍼で血行促進と緊張の緩和を行い、ヒト幹細胞培養液を使った頭皮ケアで頭皮環境を整えます。</p>{{ pic('flow5', '') }}</li>
     <li class="step rv" data-fx="up"><div class="hd"><span class="no">STEP<b>6</b></span><h3>計画作成・セルフケア提案</h3></div><p>今後のプランを一緒に立て、お家でできるシャンプー方法・血流を促す習慣・食事アドバイスなど、あなた専用の「育毛習慣プラン」をお伝えします。</p>{{ pic('flow6', '') }}</li>
   </ol>
 </section>
 
-<!-- ================= 10. 声 ================= -->
-<section class="sec s-voice">
-  <p class="eyebrow rv" data-fx="up">VOICE</p>
-  <h2 class="h rv" data-fx="up">通われている方の<em class="c">お声</em></h2>
-  <div class="voices">
-    <div class="voice rv" data-fx="up">{{ pic('voice1', 'お客様の声（口コミ）') }}</div>
-    <div class="voice rv" data-fx="up">{{ pic('voice2', 'お客様の声（口コミ）') }}</div>
-  </div>
-  <p class="note rv" data-fx="up">※個人の感想です。効果を保証するものではありません。</p>
-</section>
 
 <!-- ================= 11. 限定＋予約 ================= -->
 <section class="sec s-book">
   <div class="limited rv" data-fx="pop">
     <h3>⚠ ご予約についてのお知らせ</h3>
     <p>初回体験は一人ひとり丁寧に施術するため、<br><b>毎月先着5名様限定</b>とさせていただいております。<br>キャンセル枠・直近の空き状況はLINEで最優先にご案内しています。</p>
-    <p class="note">※人数は運用に合わせて書き換えてください</p>
   </div>
   <div class="frame rv" data-fx="up">{{ pic('booking', 'ご予約方法：1 公式LINEをお友だち追加／2 必要事項を入力／3 予約完了メッセージが届きます／4 予約日にご来院／30秒で簡単予約') }}</div>
   <a class="cta js-line rv" data-fx="up" href="#">LINEで追加して予約する<i>›</i></a>
@@ -237,10 +264,11 @@
   {% set faqs = [
     ('お試しだけでも大丈夫ですか？','はい、もちろん可能です。無理な勧誘は一切ございませんので、「相談だけ」「お試しだけ」でも安心してご来院ください。'),
     ('育毛鍼に副作用はありますか？','お薬を使用するわけではないため、体への負担は少ない施術です。体調や体質によって、施術後にだるさ・眠気・軽い内出血などが出る場合があります。ご不安な点はカウンセリング時にご相談ください。'),
+    ('幹細胞培養液とは何ですか？','幹細胞を培養する過程で得られる上澄み液のことです。当院では、これを配合した化粧品を頭皮になじませます。幹細胞そのものを体に入れる再生医療や、注射ではありません。肌に合わないご不安がある方は、事前にご相談ください。'),
     ('鍼は痛いですか？','細く、刺激の少ないやさしい鍼を使います。痛みが苦手な方もご相談ください。'),
     ('他院に通っていても施術を受けられますか？','はい、併用も可能です。カウンセリング時に「これまでの治療内容」「当院に期待していること」をお伝えいただければ、より適切なご提案ができます。'),
     ('施術費以外の費用はかかりますか？','施術前にご案内した費用以外に、追加料金が発生することはありません。必ず事前に金額をご確認いただいてから施術を始めます。'),
-    ('支払い方法は何がありますか？','現金・クレジットカードでのお支払いが可能です。（※実際の対応に合わせて修正）')
+    ('支払い方法は何がありますか？','現金・クレジットカードでのお支払いが可能です。')
   ] %}
   {% for q, a in faqs %}
   <div class="qa rv" data-fx="up"><button type="button" aria-expanded="false">{{ q }}</button><div class="a"><p>{{ a }}</p></div></div>

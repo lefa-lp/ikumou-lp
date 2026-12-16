@@ -46,7 +46,7 @@ def build():
         p = ROOT / m.group(0).lstrip("/")
         return data_uri(p) if p.exists() else m.group(0)
 
-    html = re.sub(r"/static/images/[A-Za-z0-9_\-]+\.(?:jpg|jpeg|png|webp|svg)", repl, html)
+    html = re.sub(r"(?<=[\"'(])/static/images/[A-Za-z0-9_\-]+\.(?:jpg|jpeg|png|webp|svg)", repl, html)
 
     (ROOT / "index.html").write_text(html, encoding="utf-8")
     (ROOT / ".nojekyll").touch()

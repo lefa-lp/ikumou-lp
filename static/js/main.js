@@ -12,6 +12,18 @@
     a.rel = "noopener";
   });
 
+  /* FVの動画：自動再生が止められた端末では、最初のタッチで再生する */
+  var heroVideo = document.querySelector("video.hero");
+  if (heroVideo) {
+    heroVideo.muted = true;
+    var playHero = function () {
+      var p = heroVideo.play();
+      if (p) p.catch(function () {});
+    };
+    playHero();
+    document.addEventListener("touchstart", playHero, { once: true, passive: true });
+  }
+
   /* 2. FAQ（開閉） */
   document.querySelectorAll(".qa button").forEach(function (b) {
     b.addEventListener("click", function () {
@@ -21,7 +33,7 @@
     });
   });
 
-  /* 3. 数字カウントアップ（2,000 / 4,980） */
+  /* 3. 数字カウントアップ（4,980） */
   function countUp(el) {
     var target = parseInt(el.getAttribute("data-count"), 10);
     if (!target || reduce) return;
