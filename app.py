@@ -19,8 +19,8 @@ EXTS = ("jpg", "jpeg", "png", "webp", "svg")
 
 app = Flask(__name__)
 
-# TODO: LINE公式アカウントの友だち追加URLに差し替える（現在はダミー値）
-LINE_URL = os.environ.get("LINE_URL", "https://line.me/R/ti/p/@REPLACE_ME")
+# LINE公式アカウントの友だち追加URL
+LINE_URL = os.environ.get("LINE_URL", "https://lin.ee/z6AbnoN")
 
 
 def find_image(name):

@@ -5,7 +5,7 @@
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* 1. LINEリンクを全ボタンに反映 */
-  var LINE_URL = window.LINE_URL || "https://line.me/R/ti/p/@REPLACE_ME";
+  var LINE_URL = window.LINE_URL || "https://lin.ee/z6AbnoN";
   document.querySelectorAll(".js-line").forEach(function (a) {
     a.href = LINE_URL;
     a.target = "_blank";
