@@ -4,6 +4,14 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7D729KYM4J"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-7D729KYM4J');
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>大井町駅【薄毛に特化】鍼灸院｜育毛鍼灸ならTHE 鍼灸</title>
 <meta name="description" content="東京都品川区東大井・大井町駅徒歩5分。薬を使わない育毛鍼灸。カウンセリング・マイクロスコープ頭皮診断・鍼灸施術がついた初回4,980円（税込）。">
@@ -723,6 +731,20 @@ window.LINE_URL = "https://lin.ee/z6AbnoN";
   }
 })();
 
+</script>
+<script>
+/* GA4：LINEボタンのタップ計測（button_position = ボタンのある場所） */
+document.querySelectorAll(".js-line").forEach(function (a) {
+  a.addEventListener("click", function () {
+    var pos = "other";
+    var box = a.closest("section, header, #sticky");
+    if (box) {
+      var m = box.className.match(/(?:^|\s)s-([a-z]+)/);
+      pos = m ? m[1] : (box.id || "other");
+    }
+    gtag("event", "line_click", { button_position: pos });
+  });
+});
 </script>
 </body>
 </html>
